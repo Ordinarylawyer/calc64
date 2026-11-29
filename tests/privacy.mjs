@@ -15,6 +15,12 @@ ok(!/unsafe-(inline|eval)/.test(csp), 'CSP に unsafe-inline／unsafe-eval が�
 for (const m of html.matchAll(/(?:\ssrc="([^"]+)"|<link [^>]*href="([^"]+)")/g)) { const u = m[1] || m[2]; ok(!/^(https?:)?\/\//.test(u), '外部のファイルを読まない: ' + u); }
 for (const m of html.matchAll(/<a ([^>]*)>/g)) if (/href="(https?:)?\/\//.test(m[1])) ok(/target="_blank"/.test(m[1]) && /rel="[^"]*noreferrer/.test(m[1]), '外部へのリンクは新しいタブ・参照元なし: ' + m[1]);
 ok(!/<script>/.test(html) && !/ on[a-z]+="/.test(html), 'インラインのスクリプトが無い');
+// SNS 用のカード（OGP）：画像は自分の公開ページのものだけを指し、そのファイルが site/ にあること
+const pagesUrl = 'https://ordinarylawyer.github.io/calc64/';
+const ogImage = (html.match(/property="og:image" content="([^"]+)"/) || [])[1] || '';
+ok(ogImage.startsWith(pagesUrl), 'og:image は自分の公開ページの画像: ' + ogImage);
+ok(ogImage.startsWith(pagesUrl) && fs.existsSync(path.join(site, ogImage.slice(pagesUrl.length))), 'og:image のファイルが site/ にある');
+ok(/name="twitter:card" content="summary_large_image"/.test(html), 'twitter:card が summary_large_image');
 const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
 const banned = /\bfetch\s*\(|XMLHttpRequest|WebSocket|sendBeacon|localStorage|sessionStorage|indexedDB|document\.cookie|EventSource|new\s+Worker|\beval\s*\(|new\s+Function|https?:\/\/(?!schemas\.openxmlformats\.org|schemas\.microsoft\.com|purl\.org|www\.w3\.org)/;
 for (const f of walk(site).filter((f) => f.endsWith('.js') && !f.includes(path.sep + 'vendor' + path.sep))) {
