@@ -14,7 +14,20 @@ ok(!/unsafe-(inline|eval)/.test(csp), 'CSP に unsafe-inline／unsafe-eval が�
 // 読み込むもの（src・<link href>）は自分のファイルだけ。<a href> は読み込みではない（ライセンス・ソースへのリンク）が、新しいタブで開き、参照元を送らないこと
 for (const m of html.matchAll(/(?:\ssrc="([^"]+)"|<link [^>]*href="([^"]+)")/g)) { const u = m[1] || m[2]; ok(!/^(https?:)?\/\//.test(u), '外部のファイルを読まない: ' + u); }
 for (const m of html.matchAll(/<a ([^>]*)>/g)) if (/href="(https?:)?\/\//.test(m[1])) ok(/target="_blank"/.test(m[1]) && /rel="[^"]*noreferrer/.test(m[1]), '外部へのリンクは新しいタブ・参照元なし: ' + m[1]);
-ok(!/<script>/.test(html) && !/ on[a-z]+="/.test(html), 'インラインのスクリプトが無い');
+// インラインのスクリプトが無いこと：<script> の開始タグを大文字・小文字を問わずすべて拾い、どれも src で自分のファイルを読むだけで中身が空であること
+// （正規表現でタグを除く検査は、<SCRIPT> や属性付きのタグを見逃すため、文字列を小文字にして位置で調べる）
+const lower = html.toLowerCase();
+let scripts = 0;
+for (let i = lower.indexOf('<script'); i !== -1; i = lower.indexOf('<script', i + 1)) {
+  const end = lower.indexOf('>', i);
+  const close = lower.indexOf('</script', end);
+  const tag = html.slice(i, end + 1);
+  ok(end !== -1 && /\ssrc="[^"]+"/i.test(tag) && close !== -1 && html.slice(end + 1, close).trim() === '', 'スクリプトは自分のファイルを読むだけ（インラインのスクリプトが無い）: ' + tag);
+  scripts++;
+}
+ok(scripts > 0, '<script> の検査の対象がある');
+ok(!/\son[a-z]+\s*=/i.test(html), 'イベントハンドラー属性（onclick= など）が無い');
+ok(!/javascript:/i.test(html), 'javascript: の URL が無い');
 // SNS 用のカード（OGP）：画像は自分の公開ページのものだけを指し、そのファイルが site/ にあること
 const pagesUrl = 'https://ordinarylawyer.github.io/calc64/';
 const ogImage = (html.match(/property="og:image" content="([^"]+)"/) || [])[1] || '';
