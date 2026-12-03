@@ -12,7 +12,7 @@ const csp = (html.match(/http-equiv="Content-Security-Policy" content="([^"]+)"/
 for (const d of ["default-src 'self'", "connect-src 'none'", "form-action 'none'", "script-src 'self'", "object-src 'none'", "base-uri 'none'"]) ok(csp.includes(d), 'CSP に ' + d);
 ok(!/unsafe-(inline|eval)/.test(csp), 'CSP に unsafe-inline／unsafe-eval が無い');
 // 読み込むもの（src・<link href>）は自分のファイルだけ。<a href> は読み込みではない（ライセンス・ソースへのリンク）が、新しいタブで開き、参照元を送らないこと
-for (const m of html.matchAll(/(?:\ssrc="([^"]+)"|<link [^>]*href="([^"]+)")/g)) { const u = m[1] || m[2]; ok(!/^(https?:)?\/\//.test(u), '外部のファイルを読まない: ' + u); }
+for (const m of html.matchAll(/(?:\ssrc="([^"]+)"|<link (?![^>]*rel="canonical")[^>]*href="([^"]+)")/g)) { const u = m[1] || m[2]; ok(!/^(https?:)?\/\//.test(u), '外部のファイルを読まない: ' + u); }
 for (const m of html.matchAll(/<a ([^>]*)>/g)) if (/href="(https?:)?\/\//.test(m[1])) ok(/target="_blank"/.test(m[1]) && /rel="[^"]*noreferrer/.test(m[1]), '外部へのリンクは新しいタブ・参照元なし: ' + m[1]);
 // インラインのスクリプトが無いこと：<script> の開始タグを大文字・小文字を問わずすべて拾い、どれも src で自分のファイルを読むだけで中身が空であること
 // （正規表現でタグを除く検査は、<SCRIPT> や属性付きのタグを見逃すため、文字列を小文字にして位置で調べる）
@@ -34,6 +34,7 @@ const ogImage = (html.match(/property="og:image" content="([^"]+)"/) || [])[1] |
 ok(ogImage.startsWith(pagesUrl), 'og:image は自分の公開ページの画像: ' + ogImage);
 ok(ogImage.startsWith(pagesUrl) && fs.existsSync(path.join(site, ogImage.slice(pagesUrl.length))), 'og:image のファイルが site/ にある');
 ok(/name="twitter:card" content="summary_large_image"/.test(html), 'twitter:card が summary_large_image');
+ok(html.includes('<link rel="canonical" href="' + pagesUrl + '">'), 'canonical が公開ページ');
 const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]);
 const banned = /\bfetch\s*\(|XMLHttpRequest|WebSocket|sendBeacon|localStorage|sessionStorage|indexedDB|document\.cookie|EventSource|new\s+Worker|\beval\s*\(|new\s+Function|https?:\/\/(?!schemas\.openxmlformats\.org|schemas\.microsoft\.com|purl\.org|www\.w3\.org)/;
 for (const f of walk(site).filter((f) => f.endsWith('.js') && !f.includes(path.sep + 'vendor' + path.sep))) {
