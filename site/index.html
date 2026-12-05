@@ -31,6 +31,17 @@
 </header>
 <p class="privacy">入力した情報はこのブラウザの中だけで扱います。サーバーへの送信・保存も、サーバーからのデータの取得もしません（閉じると消えます）。続きをするときは、下の「保存・読込」で JSON ファイルを保存し、読み込みます。</p>
 <main id="app" aria-live="polite"><noscript>JavaScript を有効にしてください。</noscript></main>
+<section class="site-about" aria-labelledby="site-about-h">
+  <h2 id="site-about-h">このアプリについて</h2>
+  <p>訴訟費用の負担割合（民訴法61条・64条）を、請求ごとの請求額と認容額から計算し、主文例を作る Web アプリです。本訴・反訴・別訴の併合や独立当事者参加などで当事者が多く、請求が入り組んだ事件で、各当事者について、自分と他の当事者に生じた費用のうち負担すべき割合を定める形の主文を作るのに使います。</p>
+  <ul>
+    <li>請求ごとに請求額・認容額を入れると、厳密な負担割合（%）を計算します。</li>
+    <li>主文に書きやすい分数を提案します（分数は直せます）。</li>
+    <li>当事者名を入れておけば、そのまま貼り付けられる主文例を作ります。</li>
+  </ul>
+  <p>計算の考え方と使い方は <a href="https://github.com/Ordinarylawyer/calc64" target="_blank" rel="noopener noreferrer">GitHub のリポジトリ</a>にあります。入力した情報はブラウザの外に送りません。</p>
+  <p class="site-about-more">ほかのアプリ：<a href="https://ordinarylawyer.github.io/" target="_blank" rel="noopener noreferrer">民事実務の Web アプリ（一覧）</a></p>
+</section>
 <p class="license">© 2026 Ordinarylawyer ／ プログラム: <a href="https://github.com/Ordinarylawyer/calc64/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a> ／ <a class="repo" href="https://github.com/Ordinarylawyer/calc64" target="_blank" rel="noopener noreferrer">GitHub（ソース・計算方法・誤りの報告と改善の提案）</a></p>
 <p class="license">誤りの報告・改善の提案は、<a href="https://github.com/Ordinarylawyer/calc64/issues/new/choose" target="_blank" rel="noopener noreferrer">GitHub の Issue</a> へお寄せください。事件の当事者名・事件番号など、個別の事件を特定できる情報は書かないでください。</p>
 <div id="toasts" class="toasts" aria-live="polite"></div>
