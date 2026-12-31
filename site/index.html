@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Calc64 ― 訴訟費用負担割合計算機</title>
+<title>Calc64 ― 訴訟費用負担割合計算機（民訴法61条・64条）</title>
 <meta name="description" content="当事者間の請求額と認容額から、訴訟費用の負担割合（民訴法61条・64条）と主文例を作ります。ブラウザの中だけで動き、入力した情報をどこにも送りません。">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -32,9 +32,22 @@
 </header>
 <p class="privacy">入力した情報はこのブラウザの中だけで扱います。サーバーへの送信・保存も、サーバーからのデータの取得もしません（閉じると消えます）。続きをするときは、下の「保存・読込」で JSON ファイルを保存し、読み込みます。</p>
 <main id="app" aria-live="polite"><noscript>JavaScript を有効にしてください。</noscript></main>
-<section class="site-about" aria-labelledby="site-about-h">
+<section class="site-about" aria-labelledby="site-about-h" itemscope itemtype="https://schema.org/WebApplication">
+  <meta itemprop="name" content="Calc64 訴訟費用負担割合計算機">
+  <meta itemprop="url" content="https://ordinarylawyer.github.io/calc64/">
+  <meta itemprop="applicationCategory" content="BusinessApplication">
+  <meta itemprop="operatingSystem" content="All">
+  <meta itemprop="inLanguage" content="ja">
+  <meta itemprop="isAccessibleForFree" content="true">
+  <span itemprop="offers" itemscope itemtype="https://schema.org/Offer"><meta itemprop="price" content="0"><meta itemprop="priceCurrency" content="JPY"></span>
+  <nav aria-label="パンくずリスト">
+    <ol class="site-crumbs" itemscope itemtype="https://schema.org/BreadcrumbList">
+      <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a itemprop="item" href="https://ordinarylawyer.github.io/" target="_blank" rel="noopener noreferrer"><span itemprop="name">民事実務の Web アプリ</span></a><meta itemprop="position" content="1"></li>
+      <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><span itemprop="name">Calc64 訴訟費用負担割合計算機</span><meta itemprop="item" content="https://ordinarylawyer.github.io/calc64/"><meta itemprop="position" content="2"></li>
+    </ol>
+  </nav>
   <h2 id="site-about-h">このアプリについて</h2>
-  <p>訴訟費用の負担割合（民訴法61条・64条）を、請求ごとの請求額と認容額から計算し、主文例を作る Web アプリです。本訴・反訴・別訴の併合や独立当事者参加などで当事者が多く、請求が入り組んだ事件で、各当事者について、自分と他の当事者に生じた費用のうち負担すべき割合を定める形の主文を作るのに使います。</p>
+  <p itemprop="description">訴訟費用の負担割合（民訴法61条・64条）を、請求ごとの請求額と認容額から計算し、主文例を作る Web アプリです。本訴・反訴・別訴の併合や独立当事者参加などで当事者が多く、請求が入り組んだ事件で、各当事者について、自分と他の当事者に生じた費用のうち負担すべき割合を定める形の主文を作るのに使います。</p>
   <ul>
     <li>請求ごとに請求額・認容額を入れると、厳密な負担割合（%）を計算します。</li>
     <li>主文に書きやすい分数を提案します（分数は直せます）。</li>
